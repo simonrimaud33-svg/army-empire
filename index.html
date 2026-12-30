@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARMY EMPIRE V0.3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101722;color:#edf3fa;font-family:Arial,sans-serif}
+header{background:#192536;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #34445a}
+h1{margin:0;color:#65d6a5;font-size:23px}
+.small{font-size:12px;color:#aab8ca}
+button{border:0;border-radius:9px;padding:11px 14px;background:#287b62;color:white;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4}
+main{max-width:1200px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 310px;gap:14px}
+.panel{background:#192536;border:1px solid #304159;border-radius:13px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 12px;color:#75dcb1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#202f43;border-radius:9px;padding:10px;text-align:center}
+.stat strong{display:block;font-size:19px;margin-top:5px}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cell{min-height:75px;border-radius:8px;border:2px solid #ffffff20;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:11px;font-weight:bold;cursor:pointer;padding:5px;overflow:hidden}
+.cell .symbol{font-size:20px;margin-bottom:4px}
+.player{background:#176d56}
+.red{background:#963e48}
+.blue{background:#315c9b}
+.black{background:#424a59}
+.neutral{background:#344353}
+.selected{outline:3px solid #f4d35e;outline-offset:-3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button{width:100%;font-size:12px}
+button.green{background:#237c5c}
+button.orange{background:#9a672b}
+button.redbtn{background:#98434b}
+.log{font-size:12px;color:#bdcadd;max-height:160px;overflow:auto;line-height:1.6}
+.row{display:flex;justify-content:space-between;gap:10px;margin:9px 0;font-size:13px}
+.bar{height:7px;background:#34445a;border-radius:9px;overflow:hidden;margin-top:5px}
+.bar span{display:block;height:100%;background:#65d6a5}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #43536b;background:#101722;color:white;margin:6px 0}
+footer{text-align:center;color:#718197;font-size:11px;padding:15px}
+@media(max-width:750px){
+ main{grid-template-columns:1fr;padding:8px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cell{min-height:65px;font-size:9px}
+ .cell .symbol{font-size:17px}
+ header{padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>⚔ ARMY EMPIRE</h1>
+  <div class="small">V0.3 — STRATÉGIE EN TEMPS RÉEL</div>
+ </div>
+ <div id="clock">00:00</div>
+</header>
+
+<main>
+<section>
+ <div class="stats">
+  <div class="stat">💰 Argent<strong id="money">5000</strong></div>
+  <div class="stat">🪨 Matériaux<strong id="materials">300</strong></div>
+  <div class="stat">👥 Personnel<strong id="people">500</strong></div>
+  <div class="stat">🪖 Soldats<strong id="soldiers">30</strong></div>
+ </div>
+
+ <div class="panel">
+  <h2>🌍 Carte du monde — Territoires</h2>
+  <div class="small" style="margin-bottom:10px">Sélectionne un territoire pour voir les actions possibles.</div>
+  <div class="map" id="map"></div>
+  <div class="small" style="margin-top:10px">🟢 Toi · 🔴 Rouge · 🔵 Bleu · ⚫ Noir · ⚪ Neutre</div>
+ </div>
+
+ <div class="panel">
+  <h2>🎯 Actions militaires</h2>
+  <div class="small" id="selectedInfo">Sélectionne un territoire.</div>
+  <div class="actions" style="margin-top:12px">
+   <button class="green" onclick="attack()">⚔ Attaquer</button>
+   <button class="orange" onclick="recruit('infantry')">🪖 +10 fantassins</button>
+   <button class="orange" onclick="recruit('tank')">🚜 +2 chars</button>
+   <button onclick="recruit('recon')">🔭 +3 reconnaissance</button>
+   <button onclick="build('mine')">⛏ Construire une mine</button>
+   <button onclick="build('base')">🏰 Construire une base</button>
+   <button onclick="upgrade()">⬆ Améliorer une base</button>
+   <button class="redbtn" onclick="saveGame()">💾 Sauvegarder</button>
+  </div>
+ </div>
+</section>
+
+<aside>
+ <div class="panel">
+  <h2>🏰 Empire</h2>
+  <div class="row"><span>Territoires possédés</span><strong id="territories">0</strong></div>
+  <div class="row"><span>Bases militaires</span><strong id="bases">1</strong></div>
+  <div class="row"><span>Mines</span><strong id="mines">0</strong></div>
+  <div class="row"><span>Niveau des bases</span><strong id="level">1</strong></div>
+ </div>
+
+ <div class="panel">
+  <h2>🤖 Adversaires IA</h2>
+  <div id="enemies"></div>
+ </div>
+
+ <div class="panel">
+  <h2>📈 Économie</h2>
+  <div class="row"><span>Revenus par seconde</span><strong id="income">+0</strong></div>
+  <div class="row"><span>Production matériaux</span><strong id="production">+0</strong></div>
+  <div class="row"><span>Recrutement disponible</span><strong id="available">0</strong></div>
+ </div>
+
+ <div class="panel">
+  <h2>📜 Journal des opérations</h2>
+  <div class="log" id="log">Bienvenue commandant ! Ton empire commence ici.</div>
+ </div>
+</aside>
+</main>
+<footer>ARMY EMPIRE V0.3 · Prototype solo · Les adversaires sont contrôlés par ordinateur.</footer>
+
+<script>
+const factions={
+ player:{name:"TON EMPIRE",color:"player",emoji:"🟢"},
+ red:{name:"ROUGE",color:"red",emoji:"🔴"},
+ blue:{name:"BLEU",color:"blue",emoji:"🔵"},
+ black:{name:"NOIR",color:"black",emoji:"⚫"},
+ neutral:{name:"Neutre",color:"neutral",emoji:"⚪"}
+};
+
+let game={
+ money:5000,materials:300,people:500,
+ infantry:30,tanks:2,recon:0,
+ selected:0,seconds:0,level:1,
+ territories:[],
+ mines:0,bases:1,
+ lastSaved:0
+};
+
+const names=[
+"France","Espagne","Portugal","Allemagne","Italie","Pologne",
+"Norvège","Suède","Ukraine","Grèce","Égypte","Libye",
+"Algérie","Maroc","Mali","Nigeria","Congo","Afrique du Sud"
+];
+
+const owners=[
+"player","player","neutral","red","red","red",
+"neutral","blue","blue","neutral","black","black",
+"neutral","neutral","red","blue","black","black"
+];
+
+function init(){
+ game.territories=names.map((name,i)=>({
+  name,owner:owners[i],army:i<2?15:Math.floor(Math.random()*22)+5,
+  mine:false,base:i===0,level:1
+ }));
+ render();
+}
+
+function totalArmy(){
+ return game.infantry+game.tanks*5+game.recon*2;
+}
+
+function log(message){
+ const box=document.getElementById("log");
+ box.innerHTML="• "+message+"<br>"+box.innerHTML;
+}
+
+function render(){
+ document.getElementById("money").textContent=Math.floor(game.money);
+ document.getElementById("materials").textContent=Math.floor(game.materials);
+ document.getElementById("people").textContent=Math.floor(game.people);
+ document.getElementById("soldiers").textContent=totalArmy();
+ document.getElementById("territories").textContent=game.territories.filter(t=>t.owner==="player").length;
+ document.getElementById("bases").textContent=game.bases;
+ document.getElementById("mines").textContent=game.mines;
+ document.getElementById("level").textContent=game.level;
+ document.getElementById("income").textContent="+"+(game.territories.filter(t=>t.owner==="player").length*3+game.bases*2);
+ document.getElementById("production").textContent="+"+game.mines*2;
+ document.getElementById("available").textContent=Math.floor(game.people);
+
+ const map=document.getElementById("map");
+ map.innerHTML="";
+ game.territories.forEach((t,i)=>{
+  let div=document.createElement("div");
+  div.className="cell "+factions[t.owner].color+(i===game.selected?" selected":"");
+  div.innerHTML='<span class="symbol">'+(t.base?"🏰":t.mine?"⛏":"🌐")+'</span>'+t.name+'<br>🪖 '+t.army;
+  div.onclick=()=>{game.selected=i;render();};
+  map.appendChild(div);
+ });
+
+ const t=game.territories[game.selected];
+ document.getElementById("selectedInfo").textContent=
+ t.name+" — "+factions[t.owner].name+" — "+t.army+" unités";
+
+ document.getElementById("enemies").innerHTML=
+ ["red","blue","black"].map(owner=>{
+  let count=game.territories.filter(t=>t.owner===owner).length;
+  return '<div class="row"><span>'+factions[owner].emoji+" "+factions[owner].name+'</span><strong>'+count+' territoires</strong></div>';
+ }).join("");
+}
+
+function recruit(type){
+ let cost,amount;
+ if(type==="infantry"){cost=300;amount=10;}
+ if(type==="tank"){cost=700;amount=2;}
+ if(type==="recon"){cost=400;amount=3;}
+ if(game.money<cost||game.people<amount*5){
+  log("Ressources insuffisantes pour recruter.");return;
+ }
+ game.money-=cost;game.people-=amount*5;
+ game[type==="infantry"?"infantry":type==="tank"?"tanks":"recon"]+=amount;
+ log("Recrutement terminé : "+amount+" nouvelles unités.");
+ render();
+}
+
+function build(type){
+ let t=game.territories[game.selected];
+ if(t.owner!=="player"){log("Tu dois posséder ce territoire.");return;}
+ if(type==="mine"){
+  if(t.mine){log("Une mine est déjà présente ici.");return;}
+  if(game.money<700||game.materials<50){log("Il faut 700 argent et 50 matériaux.");return;}
+  game.money-=700;game.materials-=50;t.mine=true;game.mines++;
+  log("Mine construite en "+t.name+".");
+ }else{
+  if(t.base){log("Une base existe déjà ici.");return;}
+  if(game.money<1200||game.materials<80){log("Il faut 1200 argent et 80 matériaux.");return;}
+  game.money-=1200;game.materials-=80;t.base=true;game.bases++;
+  log("Nouvelle base construite en "+t.name+".");
+ }
+ render();
+}
+
+function upgrade(){
+ let t=game.territories[game.selected];
+ if(t.owner!=="player"||!t.base){log("Sélectionne une de tes bases.");return;}
+ if(game.money<1000||game.materials<100){log("Ressources insuffisantes.");return;}
+ game.money-=1000;game.materials-=100;
+ t.level++;game.level++;
+ log("Base améliorée en "+t.name+".");
+ render();
+}
+
+function attack(){
+ let t=game.territories[game.selected];
+ if(t.owner==="player"){log("Ce territoire t'appartient déjà.");return;}
+ let force=totalArmy();
+ if(force<10){log("Ton armée est trop petite.");return;}
+ let cost=100;
+ if(game.money<cost){log("Pas assez d'argent.");return;}
+ game.money-=cost;
+ let power=Math.floor(force*.65+Math.random()*force*.5);
+ if(power>t.army){
+  let old=t.owner;t.owner="player";
+  t.army=Math.max(3,Math.floor(power-t.army));
+  let loss=Math.min(game.infantry,Math.ceil(t.army*.25));
+  game.infantry-=loss;
+  log(t.name+" est maintenant sous ton contrôle !");
+ }else{
+  game.infantry=Math.max(0,game.infantry-Math.ceil(t.army*.15));
+  log("L'opération a échoué en "+t.name+".");
+ }
+ render();
+}
+
+function aiTurn(owner){
+ let lands=game.territories.filter(t=>t.owner===owner);
+ if(!lands.length)return;
+ let target=game.territories.filter(t=>t.owner!=="player"&&t.owner!==owner);
+ if(!target.length)return;
+ let t=target[Math.floor(Math.random()*target.length)];
+ let power=10+Math.floor(Math.random()*25);
+ if(power>t.army){
+  t.owner=owner;t.army=Math.max(4,power-t.army);
+  log(factions[owner].name+" a pris "+t.name+".");
+ }else{
+  t.army=Math.max(2,t.army-Math.floor(power/4));
+ }
+}
+
+function tick(){
+ game.seconds++;
+ game.money+=game.territories.filter(t=>t.owner==="player").length*3+game.bases*2;
+ game.materials+=game.mines*2;
+ game.people+=2;
+
+ if(game.seconds%8===0){
+  ["red","blue","black"].forEach(aiTurn);
+ }
+ if(game.seconds%15===0){
+  ["red","blue","black"].forEach(owner=>{
+   let lands=game.territories.filter(t=>t.owner===owner);
+   if(lands.length){
+    let target=lands[Math.floor(Math.random()*lands.length)];
+    target.army+=3;
+   }
+  });
+ }
+ if(game.seconds%10===0){
+  document.getElementById("clock").textContent=
+  String(Math.floor(game.seconds/60)).padStart(2,"0")+":"+
+  String(game.seconds%60).padStart(2,"0");
+ }
+ if(game.seconds%5===0)render();
+ if(game.seconds%20===0)saveGame();
+}
+
+function saveGame(){
+ localStorage.setItem("armyEmpireV03",JSON.stringify(game));
+ log("Partie sauvegardée.");
+}
+
+function loadGame(){
+ try{
+  const data=localStorage.getItem("armyEmpireV03");
+  if(data){
+   const parsed=JSON.parse(data);
+   if(parsed&&Array.isArray(parsed.territories)){
+    game=parsed;
+    log("Sauvegarde chargée.");
+   }
+  }
+ }catch(e){console.log("Sauvegarde indisponible");}
+}
+
+init();
+loadGame();
+render();
+setInterval(tick,1000);
+</script>
+</body>
+</html>

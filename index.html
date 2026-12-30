@@ -3,640 +3,593 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARMY EMPIRE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARMY EMPIRE - France</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#101722;--panel:#192535;--panel2:#223247;
- --border:#34475e;--text:#f0f5ff;--muted:#9cacc0;
- --blue:#3988ff;--green:#32c58a;--gold:#f2bd50;--red:#e45d67;
-}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow:hidden}
-button,input{font:inherit}
-button{
- background:#2b4058;color:white;border:1px solid var(--border);
- border-radius:7px;padding:10px;cursor:pointer;font-weight:bold
-}
-button:hover{filter:brightness(1.2)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.primary{background:#246bd1}.green{background:#167c58}.gold{background:#806021}
-header{
- height:65px;background:#111c2a;border-bottom:1px solid var(--border);
- display:flex;align-items:center;padding:8px 13px;gap:14px;position:relative;z-index:500
-}
-.logo{font-size:20px;font-weight:900;white-space:nowrap}
-.logo span{color:var(--gold)}
-.resources{display:flex;gap:7px;flex:1;overflow-x:auto}
-.resource{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 11px;min-width:85px}
-.resource small{display:block;color:var(--muted);font-size:10px}
-.resource strong{font-size:15px}
-.header-buttons{display:flex;gap:5px}
-main{
- height:calc(100dvh - 65px);padding:9px;gap:9px;
- display:grid;grid-template-columns:255px minmax(200px,1fr) 260px;min-height:0
-}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.panel-head{padding:13px;font-size:13px;font-weight:900;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
-.content{padding:11px;overflow-y:auto;min-height:0}
-.tabs{display:flex;padding:7px;gap:5px;border-bottom:1px solid var(--border)}
-.tab{flex:1;font-size:11px;padding:8px 3px}
-.tab.active{background:var(--blue)}
-.section{margin-bottom:17px}
-.section h3{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:4px 0 9px}
-.card{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px}
-.card strong{font-size:13px}
-.card p{font-size:11px;line-height:1.5;color:var(--muted);margin:6px 0}
-.card button{width:100%;margin-top:5px;font-size:12px}
-.cost{color:var(--gold)!important}
-#map-wrap{position:relative;min-width:0;min-height:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
-#map{width:100%;height:100%;background:#087eae}
-.hud{position:absolute;z-index:400;top:10px;left:10px;background:#101722ed;border:1px solid var(--border);padding:9px 12px;border-radius:8px;font-size:11px;pointer-events:none}
-.legend{position:absolute;z-index:400;bottom:12px;left:10px;background:#101722ed;border:1px solid var(--border);padding:9px;border-radius:8px;font-size:10px;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
-.country-label{font-size:10px;color:white;font-weight:bold;text-shadow:1px 1px 3px black;pointer-events:none;white-space:nowrap}
-.building-icon{font-size:19px;text-shadow:0 1px 4px black;white-space:nowrap}
-.troop{background:#101722;color:white;border:1px solid white;padding:4px 7px;border-radius:15px;font-size:11px;font-weight:bold;white-space:nowrap}
-.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding:9px 0;font-size:12px}
-.stat span{color:var(--muted)}
-.big-name{font-size:20px;font-weight:900;margin:5px 0}
-.owner{color:var(--muted);font-size:12px;margin-bottom:13px}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.action-grid button{font-size:11px;padding:9px 4px}
-input{width:100%;background:#101722;border:1px solid var(--border);padding:10px;color:white;border-radius:7px;margin:6px 0}
-#journal{font-size:11px;color:var(--muted);line-height:1.5}
-.entry{padding:5px 0;border-bottom:1px solid #ffffff10}
-.hidden{display:none!important}
-.building-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.building-list span{background:#101722;padding:5px 7px;border-radius:5px;font-size:11px}
-.leaflet-tooltip{background:#142236;color:white;border:1px solid #61748a}
+body{margin:0;background:#101923;color:#edf4fa;font-family:Arial,sans-serif;overflow:hidden}
+header{height:65px;background:#172635;border-bottom:2px solid #30475b;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px}
+.logo{font-size:21px;font-weight:900;color:#65c7ff;white-space:nowrap}
+.resources{display:flex;gap:10px}
+.resource{background:#24394b;padding:9px 14px;border-radius:9px;font-weight:bold;white-space:nowrap}
+main{height:calc(100vh - 65px);display:grid;grid-template-columns:205px minmax(200px,1fr) 225px;gap:8px;padding:8px}
+.panel{background:#192a39;border:1px solid #30475b;border-radius:12px;padding:12px;min-height:0;overflow:auto}
+h2{font-size:16px;margin:0 0 12px;color:#75caff}
+h3{font-size:14px;margin:12px 0 7px;color:#a9c5d9}
+button{width:100%;border:0;border-radius:8px;padding:11px 7px;margin:4px 0;background:#285474;color:white;font-size:13px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.build{background:#28734e}
+.attack{background:#a53e3e}
+.recruit{background:#7655a9}
+.info{background:#22394b;border-radius:8px;padding:9px;margin:7px 0;font-size:13px;line-height:1.5}
+.small{font-size:11px;color:#a9bdcc;line-height:1.5}
+#map{height:100%;width:100%;border-radius:12px;background:#174d70}
+.mapbox{min-width:0;min-height:0;position:relative}
+.maplabel{position:absolute;z-index:500;top:10px;left:10px;background:#142433e8;padding:8px 12px;border-radius:8px;font-size:12px;pointer-events:none}
+.stat{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}
+#countryName{font-size:19px;font-weight:bold;color:#fff}
+#status{font-size:12px;color:#b9d1e2;line-height:1.5;margin-top:8px}
+.leaflet-container{font-family:Arial}
+.region-label{color:white;font-size:11px;font-weight:bold;text-shadow:1px 1px 3px #000,-1px -1px 3px #000;text-align:center;white-space:nowrap}
+.building-label{background:#142433ee;border:1px solid #9cc9e5;border-radius:7px;padding:4px 6px;color:white;font-size:11px;white-space:nowrap}
 @media(max-width:850px){
- main{grid-template-columns:210px minmax(180px,1fr) 220px}
- .logo{font-size:16px}
+ main{grid-template-columns:165px minmax(180px,1fr) 185px;gap:5px;padding:5px}
+ .panel{padding:8px}
+ .resource{padding:8px;font-size:12px}
+ .logo{font-size:17px}
+ button{padding:9px 4px;font-size:12px}
 }
-@media(max-width:650px){
+@media(orientation:portrait){
  body{overflow:auto}
- header{height:auto;min-height:62px;flex-wrap:wrap}
- .resources{order:3;flex-basis:100%}
- main{height:auto;min-height:calc(100dvh - 100px);display:flex;flex-direction:column;padding:6px}
- #map-wrap{height:48vh;min-height:290px;order:1}
- #left{order:2;min-height:300px}
- #right{order:3;min-height:300px}
- .panel{max-height:none}
+ header{height:auto;min-height:65px;flex-wrap:wrap}
+ main{height:auto;min-height:calc(100vh - 65px);grid-template-columns:1fr;grid-template-rows:auto 55vh auto}
+ .panel{overflow:visible}
+ .mapbox{min-height:55vh}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <div class="logo">ARMY <span>EMPIRE</span></div>
- <div class="resources">
-  <div class="resource"><small>💰 TRÉSOR</small><strong id="gold">6 000</strong></div>
-  <div class="resource"><small>👥 POPULATION</small><strong id="population">300</strong></div>
-  <div class="resource"><small>🪖 ARMÉE</small><strong id="army">40</strong></div>
-  <div class="resource"><small>🏙️ VILLES</small><strong id="cities">1</strong></div>
-  <div class="resource"><small>🏭 USINES</small><strong id="factories">0</strong></div>
- </div>
- <div class="header-buttons">
-  <button onclick="save()">💾</button>
-  <button onclick="help()">?</button>
- </div>
+  <div class="logo">🇫🇷 ARMY EMPIRE</div>
+  <div class="resources">
+    <div class="resource">💰 <span id="money">2500</span></div>
+    <div class="resource">⚙️ <span id="materials">500</span></div>
+    <div class="resource">🪖 <span id="troops">100</span></div>
+  </div>
 </header>
 
 <main>
- <section class="panel" id="left">
-  <div class="panel-head">🏛️ CENTRE DE COMMANDEMENT</div>
-  <div class="tabs">
-   <button class="tab active" id="t-economy" onclick="tab('economy')">Économie</button>
-   <button class="tab" id="t-build" onclick="tab('build')">Bâtiments</button>
-   <button class="tab" id="t-army" onclick="tab('army')">Armée</button>
+  <section class="panel">
+    <h2>🏗️ CONSTRUIRE</h2>
+    <button class="build" onclick="build('city')">🏙️ Construire une ville — 500</button>
+    <button class="build" onclick="build('factory')">🏭 Construire une usine — 700</button>
+    <button class="build" onclick="build('bank')">🏦 Construire une banque — 600</button>
+
+    <h3>Armée</h3>
+    <button class="recruit" onclick="recruit()">🪖 Recruter 25 soldats — 300</button>
+    <button class="attack" onclick="attack()">⚔️ Étendre mon territoire</button>
+
+    <div class="info">
+      <b>Comment jouer ?</b>
+      <p class="small">
+        1. Une région française t'est attribuée au hasard.<br>
+        2. Clique sur un département de ta région.<br>
+        3. Construis tes bâtiments dans le département choisi.<br>
+        4. Développe ton économie et étends ton territoire.
+      </p>
+    </div>
+
+    <div class="info">
+      <b>Production</b>
+      <div class="small">
+        🏙️ Ville : +8 argent / seconde<br>
+        🏭 Usine : +5 matériaux / seconde<br>
+        🏦 Banque : +5 argent / seconde
+      </div>
+    </div>
+  </section>
+
+  <div class="mapbox">
+    <div class="maplabel">🟢 Ton territoire &nbsp; ⚪ Territoire libre</div>
+    <div id="map"></div>
   </div>
 
-  <div class="content" id="economy">
-   <div class="section">
-    <h3>État de ton économie</h3>
-    <div class="card">
-     <strong>💰 Revenus</strong>
-     <p>Revenu de base : +20 pièces par seconde.</p>
-     <p id="bankIncome">Banques : +0 / seconde</p>
-     <p id="trainIncome">Trains : en attente de lignes commerciales.</p>
+  <section class="panel">
+    <h2>📍 TERRITOIRE</h2>
+    <div id="countryName">Chargement de la France...</div>
+    <div class="info">
+      <div class="stat"><span>Région :</span><b id="regionName">—</b></div>
+      <div class="stat"><span>Contrôle :</span><b id="owner">—</b></div>
+      <div class="stat"><span>Soldats :</span><b id="countryTroops">—</b></div>
+      <div class="stat"><span>Villes :</span><b id="cities">—</b></div>
+      <div class="stat"><span>Usines :</span><b id="factories">—</b></div>
+      <div class="stat"><span>Banques :</span><b id="banks">—</b></div>
     </div>
-    <div class="card">
-     <strong>👥 Population</strong>
-     <p id="populationInfo">300 habitants disponibles.</p>
-     <p>Les villes augmentent la capacité de population de ton empire.</p>
+    <div class="info">
+      <b>Ta région de départ</b>
+      <div id="startingRegion" class="small">Tirage au sort...</div>
     </div>
-   </div>
-   <div class="section">
-    <h3>Développement</h3>
-    <div class="card">
-     <strong>🏙️ Construire une ville</strong>
-     <p>Augmente ta capacité de population et crée une station commerciale.</p>
-     <p class="cost">Coût : 1 200 pièces</p>
-     <button class="green" onclick="build('city')">Construire une ville</button>
-    </div>
-    <div class="card">
-     <strong>🏭 Construire une usine</strong>
-     <p>Crée des trains commerciaux qui relient tes villes et tes ports.</p>
-     <p class="cost">Coût : 1 500 pièces</p>
-     <button class="green" onclick="build('factory')">Construire une usine</button>
-    </div>
-   </div>
-  </div>
-
-  <div class="content hidden" id="build">
-   <div class="section">
-    <h3>Infrastructures économiques</h3>
-    <div class="card">
-     <strong>🏙️ Ville</strong>
-     <p>Capacité de population supplémentaire : +250.</p>
-     <p class="cost">1 200 pièces</p>
-     <button onclick="build('city')">Construire</button>
-    </div>
-    <div class="card">
-     <strong>🏭 Usine</strong>
-     <p>Produit des trains qui rapportent de l'argent lorsqu'ils atteignent une station.</p>
-     <p class="cost">1 500 pièces</p>
-     <button onclick="build('factory')">Construire</button>
-    </div>
-    <div class="card">
-     <strong>🏦 Banque</strong>
-     <p>Augmente les revenus réguliers de ton pays.</p>
-     <p class="cost">900 pièces</p>
-     <button onclick="build('bank')">Construire</button>
-    </div>
-    <div class="card">
-     <strong>⚓ Port</strong>
-     <p>Crée une station commerciale pour les échanges.</p>
-     <p class="cost">1 000 pièces</p>
-     <button onclick="build('port')">Construire</button>
-    </div>
-   </div>
-   <div class="section">
-    <h3>Infrastructures militaires</h3>
-    <div class="card">
-     <strong>🏰 Base militaire</strong>
-     <p>Renforce la défense de ton territoire.</p>
-     <p class="cost">1 100 pièces</p>
-     <button class="gold" onclick="build('base')">Construire</button>
-    </div>
-   </div>
-  </div>
-
-  <div class="content hidden" id="army">
-   <div class="section">
-    <h3>Recrutement</h3>
-    <div class="card">
-     <strong>🪖 Infanterie</strong>
-     <p>Recruter 10 unités.</p>
-     <p class="cost">300 pièces · 10 habitants</p>
-     <button onclick="recruit(10,300)">Recruter</button>
-    </div>
-    <div class="card">
-     <strong>🚜 Blindés</strong>
-     <p>Recruter 2 unités.</p>
-     <p class="cost">500 pièces · 5 habitants</p>
-     <button onclick="recruit(2,500)">Recruter</button>
-    </div>
-   </div>
-   <div class="section">
-    <h3>Déplacements</h3>
-    <div class="card">
-     <p>1. Sélectionne ton territoire de départ.</p>
-     <p>2. Appuie sur « Départ ».</p>
-     <p>3. Sélectionne la destination et appuie sur « Destination ».</p>
-     <label>Nombre d'unités</label>
-     <input id="moveNumber" type="number" value="10" min="1">
-     <button class="primary" onclick="move()">Envoyer les unités</button>
-     <button onclick="cancelMove()">Annuler</button>
-     <p id="moveInfo">Aucun déplacement préparé.</p>
-    </div>
-   </div>
-  </div>
- </section>
-
- <section id="map-wrap">
-  <div id="map"></div>
-  <div class="hud" id="hud">🌍 Chargement de la carte...</div>
-  <div class="legend">
-   <span><i class="dot" style="background:#3988ff"></i>Ton empire</span>
-   <span><i class="dot" style="background:#e45d67"></i>IA</span>
-   <span><i class="dot" style="background:#8793a2"></i>Neutre</span>
-   <span>🏙️ Ville</span><span>🏭 Usine</span>
-  </div>
- </section>
-
- <section class="panel" id="right">
-  <div class="panel-head">📍 TERRITOIRE <span id="flag">🌍</span></div>
-  <div class="content">
-   <div id="selectedName" class="big-name">Aucun pays</div>
-   <div id="selectedOwner" class="owner">Sélectionne un pays sur la carte.</div>
-   <div class="section">
-    <h3>Informations du territoire</h3>
-    <div class="stat"><span>Propriétaire</span><strong id="owner">—</strong></div>
-    <div class="stat"><span>Unités</span><strong id="troops">—</strong></div>
-    <div class="stat"><span>Défense</span><strong id="defense">—</strong></div>
-    <div class="stat"><span>Habitants</span><strong id="inhabitants">—</strong></div>
-   </div>
-   <div class="section">
-    <h3>Bâtiments présents</h3>
-    <div class="building-list" id="buildings"><span>Aucun bâtiment</span></div>
-   </div>
-   <div class="section">
-    <h3>Actions</h3>
-    <div class="action-grid">
-     <button class="primary" onclick="setOrigin()">📌 Départ</button>
-     <button class="primary" onclick="setTarget()">🎯 Destination</button>
-     <button class="green" onclick="tab('build')">🏗️ Construire</button>
-     <button class="gold" onclick="upgrade()">⬆️ Améliorer base</button>
-    </div>
-    <button class="primary" style="width:100%;margin-top:8px" onclick="attack()">Prendre le territoire</button>
-   </div>
-   <div class="section">
-    <h3>Journal de la partie</h3>
-    <div id="journal"></div>
-   </div>
-  </div>
- </section>
+    <div id="status">Chargement de la carte française...</div>
+  </section>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const KEY="armyEmpireV07";
-const fresh={
- gold:6000,population:300,popCap:500,
- countries:{},selected:"France",origin:null,target:null,
- trainEarnings:0
-};
-let game;
-let map,layers={},markers={},centers={},trains=[];
-let logs=[];
-let timers=[];
 
-function fmt(n){return Math.floor(n).toLocaleString("fr-FR")}
-function log(s){
- logs.unshift(s);
- logs=logs.slice(0,9);
- document.getElementById("journal").innerHTML=
- logs.map(x=>'<div class="entry">'+x+'</div>').join("");
+<script>
+const map=L.map('map',{worldCopyJump:false}).setView([46.6,2.4],6);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
+  attribution:'© OpenStreetMap © CARTO',
+  maxZoom:10
+}).addTo(map);
+
+const URL_DEPARTEMENTS='https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements.geojson';
+const URL_REGIONS='https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/regions.geojson';
+
+// Codes des 13 régions métropolitaines.
+const REGIONS_METRO=[
+  '11','24','27','28','32','44','52',
+  '53','75','76','84','93','94'
+];
+
+let money=2500;
+let materials=500;
+let troopReserve=100;
+let selectedCode=null;
+let startingRegion=null;
+let departments={};
+let departmentLayers={};
+let regionLayers=[];
+let buildingMarkers={};
+let regionLabels=[];
+
+const saveKey='armyEmpireFranceV1';
+
+function say(message){
+  document.getElementById('status').textContent=message;
 }
-function data(name){
- if(!game.countries[name]){
-  game.countries[name]={
-   owner:"neutral",troops:0,pop:0,
-   city:0,factory:0,bank:0,port:0,base:0
-  };
- }
- return game.countries[name];
+
+function updateResources(){
+  document.getElementById('money').textContent=Math.floor(money);
+  document.getElementById('materials').textContent=Math.floor(materials);
+  document.getElementById('troops').textContent=troopReserve;
 }
-function initialise(){
- const saved=localStorage.getItem(KEY);
- if(saved){
-  try{game={...fresh,...JSON.parse(saved)};log("💾 Partie chargée.");}
-  catch(e){game=JSON.parse(JSON.stringify(fresh));}
- }else{
-  game=JSON.parse(JSON.stringify(fresh));
- }
- const france=data("France");
- if(!Object.values(game.countries).some(c=>c.owner==="player")){
-  france.owner="player";
-  france.troops=40;
-  france.pop=300;
-  france.city=1;
-  game.selected="France";
- }
+
+function getName(properties){
+  return properties.nom || properties.name || properties.NAME || 'Territoire';
 }
-function owned(){
- return Object.entries(game.countries).filter(([n,c])=>c.owner==="player");
+
+function getCode(properties){
+  return String(properties.code || properties.CODE || '');
 }
-function totals(){
- return owned().reduce((a,[n,c])=>{
-  for(const k of ["troops","city","factory","bank","port","base"])a[k]+=c[k]||0;
-  a.pop+=c.pop||0;
-  return a;
- },{troops:0,city:0,factory:0,bank:0,port:0,base:0,pop:0});
+
+function getRegionCode(properties){
+  return String(properties.codeRegion || properties.code_region || '');
 }
-function update(){
- const t=totals();
- document.getElementById("gold").textContent=fmt(game.gold);
- document.getElementById("population").textContent=fmt(game.population);
- document.getElementById("army").textContent=fmt(t.troops);
- document.getElementById("cities").textContent=fmt(t.city);
- document.getElementById("factories").textContent=fmt(t.factory);
- document.getElementById("bankIncome").textContent="Banques : +"+fmt(t.bank*3)+" pièces / seconde";
- document.getElementById("trainIncome").textContent="Trains : +"+fmt(game.trainEarnings)+" pièces gagnées";
- document.getElementById("populationInfo").textContent=
-  fmt(game.population)+" / "+fmt(game.popCap)+" habitants disponibles.";
- document.getElementById("hud").textContent=
-  "🌍 "+owned().length+" territoires · "+t.city+" villes · "+t.factory+" usines";
- updateSelected();
- updateMap();
+
+function territoryColor(department){
+  return department.owner==='player'?'#269b62':'#8493a0';
 }
-function owner(c){
- return c.owner==="player"?"Ton empire":c.owner==="ai"?"Empire IA":"Neutre";
-}
-function updateSelected(){
- const n=game.selected;
- if(!n){return}
- const c=data(n);
- document.getElementById("selectedName").textContent=n;
- document.getElementById("selectedOwner").textContent=owner(c);
- document.getElementById("owner").textContent=owner(c);
- document.getElementById("troops").textContent=fmt(c.troops);
- document.getElementById("defense").textContent=fmt(c.base*20);
- document.getElementById("inhabitants").textContent=fmt(c.pop);
- document.getElementById("flag").textContent=c.owner==="player"?"🔵":c.owner==="ai"?"🔴":"🌍";
- const names={city:"🏙️ Ville",factory:"🏭 Usine",bank:"🏦 Banque",port:"⚓ Port",base:"🏰 Base"};
- const list=Object.keys(names).filter(k=>c[k]>0).map(k=>`<span>${names[k]} niv.${c[k]}</span>`);
- document.getElementById("buildings").innerHTML=list.length?list.join(""):"<span>Aucun bâtiment</span>";
-}
-function colour(c){
- return c.owner==="player"?"#3988ff":c.owner==="ai"?"#e45d67":"#8793a2";
-}
-function updateMap(){
- for(const [name,layer] of Object.entries(layers)){
-  const c=data(name);
+
+function styleDepartment(code){
+  const layer=departmentLayers[code];
+  const department=departments[code];
+  if(!layer || !department)return;
+
+  const isSelected=code===selectedCode;
+
   layer.setStyle({
-   fillColor:colour(c),fillOpacity:.78,
-   color:name===game.selected?"white":"#dce7f3",
-   weight:name===game.selected?2.5:.7
+    fillColor:territoryColor(department),
+    fillOpacity:isSelected?0.85:0.65,
+    color:isSelected?'#ffffff':'#263746',
+    weight:isSelected?3:1
   });
- }
- for(const [name,marker] of Object.entries(markers)){
-  if(game.countries[name]){
-   marker.setIcon(unitIcon(game.countries[name].troops));
-  }
- }
 }
-function unitIcon(count){
- return L.divIcon({
-  className:"",
-  html:`<div class="troop">🪖 ${fmt(count)}</div>`,
-  iconSize:null
- });
+
+function updateAllDepartmentStyles(){
+  Object.keys(departmentLayers).forEach(styleDepartment);
 }
-function buildingIcon(name,c){
- const symbols=[];
- if(c.city)symbols.push("🏙️");
- if(c.factory)symbols.push("🏭");
- if(c.port)symbols.push("⚓");
- if(c.bank)symbols.push("🏦");
- if(c.base)symbols.push("🏰");
- return L.divIcon({
-  className:"",
-  html:`<div class="building-icon">${symbols.join(" ")}</div>`,
-  iconSize:null
- });
+
+function showDepartment(code){
+  if(!departments[code])return;
+
+  selectedCode=code;
+  const d=departments[code];
+
+  document.getElementById('countryName').textContent=
+    d.name+' ('+d.code+')';
+  document.getElementById('regionName').textContent=d.regionName;
+  document.getElementById('owner').textContent=
+    d.owner==='player'?'Ton empire':'Libre';
+  document.getElementById('countryTroops').textContent=d.troops;
+  document.getElementById('cities').textContent=d.cities;
+  document.getElementById('factories').textContent=d.factories;
+  document.getElementById('banks').textContent=d.banks;
+
+  updateAllDepartmentStyles();
 }
-function updateMarkers(name){
- if(!map||!centers[name])return;
- const c=data(name);
- if(markers[name])map.removeLayer(markers[name]);
- if(c.troops>0){
-  markers[name]=L.marker(centers[name],{
-   icon:unitIcon(c.troops),interactive:false
-  }).addTo(map);
- }
- if(c.city+c.factory+c.port+c.bank+c.base>0){
-  const offset=[centers[name].lat+1.4,centers[name].lng+1.4];
-  L.marker(offset,{icon:buildingIcon(name,c),interactive:false}).addTo(map);
- }
+
+function refresh(){
+  updateResources();
+  if(selectedCode)showDepartment(selectedCode);
+  updateBuildingMarkers();
+  saveGame();
 }
-function select(name){
- game.selected=name;
- update();
-}
-function startMap(){
- map=L.map("map",{worldCopyJump:true,minZoom:2}).setView([25,5],3);
- L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png",{
-  attribution:"© OpenStreetMap © CARTO",maxZoom:8
- }).addTo(map);
- fetch("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson")
- .then(r=>{if(!r.ok)throw Error();return r.json()})
- .then(json=>{
-  json.features.forEach(f=>{
-   const name=f.properties.ADMIN||f.properties.name;
-   data(name);
-   const layer=L.geoJSON(f,{
-    style:()=>({
-     fillColor:colour(data(name)),fillOpacity:.78,
-     color:"#dce7f3",weight:.7
-    }),
-    onEachFeature:(feature,l)=>{
-     l.bindTooltip(name);
-     l.on("click",()=>select(name));
-    }
-   }).addTo(map);
-   layers[name]=layer;
-   centers[name]=layer.getBounds().getCenter();
-   updateMarkers(name);
-  });
-  update();
-  map.invalidateSize();
-  log("🗺️ Carte du monde chargée.");
-  makeTrainRoutes();
- })
- .catch(()=>{
-  document.getElementById("hud").textContent="⚠️ Carte indisponible : vérifie Internet.";
-  log("Erreur de chargement de la carte.");
- });
-}
-function tab(name){
- ["economy","build","army"].forEach(k=>{
-  document.getElementById(k).classList.toggle("hidden",k!==name);
-  document.getElementById("t-"+k).classList.toggle("active",k===name);
- });
-}
-const costs={
- city:1200,factory:1500,bank:900,port:1000,base:1100
-};
-const labels={
- city:"ville",factory:"usine",bank:"banque",port:"port",base:"base militaire"
-};
+
 function build(type){
- const n=game.selected;
- if(!n){log("Sélectionne un territoire.");return}
- const c=data(n);
- if(c.owner!=="player"){log("Tu dois posséder ce territoire.");return}
- if(c[type]>=3){log("Niveau maximum atteint pour ce bâtiment.");return}
- if(game.gold<costs[type]){log("Pas assez d'argent.");return}
- if(type==="port"&&!isCoastal(n)){log("Le port doit être construit sur un territoire côtier.");return}
- game.gold-=costs[type];
- c[type]++;
- if(type==="city")game.popCap+=250;
- log("🏗️ "+labels[type]+" construit sur "+n+".");
- update();
- updateMarkers(n);
- makeTrainRoutes();
-}
-function isCoastal(name){
- const f=layers[name]?.feature;
- if(!f)return false;
- const b=layers[name].getBounds();
- return b.getNorthEast().lat>0 || b.getSouthWest().lat<0;
-}
-function upgrade(){
- const c=data(game.selected);
- if(c.owner!=="player"||c.base===0){log("Il faut posséder une base sur ce territoire.");return}
- if(c.base>=3){log("Base au niveau maximum.");return}
- if(game.gold<700){log("Pas assez d'argent.");return}
- game.gold-=700;c.base++;
- log("⬆️ Base améliorée.");
- update();updateMarkers(game.selected);
-}
-function recruit(amount,cost){
- const n=game.selected;
- const c=data(n);
- if(c.owner!=="player"){log("Sélectionne un de tes territoires.");return}
- if(game.population<amount||game.gold<cost){log("Pas assez de ressources.");return}
- game.population-=amount;
- game.gold-=cost;
- c.troops+=amount;c.pop+=amount;
- log("🪖 "+amount+" unités recrutées en "+n+".");
- update();updateMarkers(n);
-}
-function setOrigin(){
- const n=game.selected;
- if(data(n).owner!=="player"){log("Choisis un territoire de ton empire.");return}
- game.origin=n;
- document.getElementById("moveInfo").textContent="Départ : "+n;
- log("📌 Départ choisi : "+n);
-}
-function setTarget(){
- if(!game.origin){log("Choisis d'abord un départ.");return}
- game.target=game.selected;
- document.getElementById("moveInfo").textContent=
-  "Départ : "+game.origin+" → Destination : "+game.target;
-}
-function cancelMove(){
- game.origin=null;game.target=null;
- document.getElementById("moveInfo").textContent="Déplacement annulé.";
-}
-function move(){
- const from=game.origin,to=game.target;
- if(!from||!to){log("Choisis un départ et une destination.");return}
- const a=data(from),b=data(to);
- const count=Math.floor(Number(document.getElementById("moveNumber").value));
- if(!Number.isFinite(count)||count<=0||count>a.troops){log("Nombre d'unités invalide.");return}
- a.troops-=count;
- updateMarkers(from);update();
- const start=centers[from],end=centers[to];
- if(!start||!end){log("Carte pas encore chargée.");a.troops+=count;return}
- const line=L.polyline([start,end],{color:"#111",weight:4,dashArray:"8 7"}).addTo(map);
- const marker=L.marker(start,{
-  icon:L.divIcon({className:"",html:'<div style="font-size:25px;color:#111;text-shadow:0 0 3px white">➤</div>',iconSize:[25,25],iconAnchor:[12,12]}),
-  interactive:false
- }).addTo(map);
- log("➡️ Déplacement de "+count+" unités.");
- let p=0;
- const timer=setInterval(()=>{
-  p+=.025;
-  marker.setLatLng([
-   start.lat+(end.lat-start.lat)*p,
-   start.lng+(end.lng-start.lng)*p
-  ]);
-  if(p>=1){
-   clearInterval(timer);map.removeLayer(marker);map.removeLayer(line);
-   if(b.owner==="player"){
-    b.troops+=count;
-    log("Unités arrivées en "+to+".");
-   }else if(count>b.troops+b.base*20){
-    b.owner="player";b.troops=count-b.troops;b.base=0;
-    log("🏳️ "+to+" rejoint ton empire !");
-   }else{
-    b.troops=Math.max(0,b.troops-count);
-    log("Le territoire "+to+" résiste.");
-   }
-   update();updateMarkers(to);makeTrainRoutes();
+  if(!selectedCode){
+    say('Choisis d’abord un département sur la carte.');
+    return;
   }
- },80);
- cancelMove();
+
+  const d=departments[selectedCode];
+
+  if(d.owner!=='player'){
+    say('Tu peux construire uniquement dans tes départements.');
+    return;
+  }
+
+  if(type==='city'){
+    if(money<500){say('Pas assez d’argent.');return;}
+    money-=500;
+    d.cities++;
+    say('🏙️ Ville construite dans '+d.name+' !');
+  }
+
+  if(type==='factory'){
+    if(money<700 || materials<100){
+      say('Il faut 700 argent et 100 matériaux.');
+      return;
+    }
+    money-=700;
+    materials-=100;
+    d.factories++;
+    say('🏭 Usine construite dans '+d.name+' !');
+  }
+
+  if(type==='bank'){
+    if(money<600){
+      say('Il faut 600 argent pour construire une banque.');
+      return;
+    }
+    money-=600;
+    d.banks++;
+    say('🏦 Banque construite dans '+d.name+' !');
+  }
+
+  refresh();
 }
+
+function recruit(){
+  if(!selectedCode){
+    say('Choisis un département.');
+    return;
+  }
+
+  const d=departments[selectedCode];
+
+  if(d.owner!=='player'){
+    say('Choisis un de tes départements.');
+    return;
+  }
+
+  if(money<300){
+    say('Pas assez d’argent.');
+    return;
+  }
+
+  money-=300;
+  d.troops+=25;
+  troopReserve+=25;
+
+  say('25 soldats ajoutés dans '+d.name+' !');
+  refresh();
+}
+
 function attack(){
- if(!game.selected){return}
- const c=data(game.selected);
- if(c.owner==="player"){log("Tu possèdes déjà ce territoire.");return}
- if(!game.origin){log("Choisis d'abord un départ dans l'onglet Armée.");return}
- game.target=game.selected;
- move();
-}
-function makeTrainRoutes(){
- if(!map)return;
- trains.forEach(t=>{map.removeLayer(t.line);map.removeLayer(t.marker)});
- trains=[];
- const stations=owned().filter(([n,c])=>c.city+c.port>0);
- const factories=owned().filter(([n,c])=>c.factory>0);
- factories.forEach(([factoryName,factory])=>{
-  if(stations.length===0)return;
-  const from=centers[factoryName];
-  let nearest=null,best=Infinity;
-  stations.forEach(([stationName,c])=>{
-   if(stationName===factoryName)return;
-   const dest=centers[stationName];
-   if(!dest)return;
-   const distance=from.distanceTo(dest);
-   if(distance<best){best=distance;nearest=stationName}
-  });
-  if(!nearest)return;
-  const to=centers[nearest];
-  const line=L.polyline([from,to],{
-   color:"#f2bd50",weight:2,dashArray:"5 7",opacity:.8
-  }).addTo(map);
-  const marker=L.circleMarker(from,{
-   radius:5,color:"#fff",fillColor:"#f2bd50",fillOpacity:1
-  }).addTo(map);
-  trains.push({line,marker,from,to,progress:0});
- });
-}
-function trainTick(){
- trains.forEach(t=>{
-  t.progress+=.012;
-  if(t.progress>=1){
-   t.progress=0;
-   game.gold+=350;
-   game.trainEarnings+=350;
-   update();
-   log("🚆 Un train commercial rapporte 350 pièces !");
+  if(!selectedCode){
+    say('Choisis un département sur la carte.');
+    return;
   }
-  const a=centers[t.from],b=centers[t.to];
-  if(a&&b)t.marker.setLatLng([
-   a.lat+(b.lat-a.lat)*t.progress,
-   a.lng+(b.lng-a.lng)*t.progress
-  ]);
- });
+
+  const d=departments[selectedCode];
+
+  if(d.owner==='player'){
+    say('Ce département est déjà dans ton empire.');
+    return;
+  }
+
+  if(troopReserve<20){
+    say('Il te faut au moins 20 soldats disponibles.');
+    return;
+  }
+
+  troopReserve-=20;
+
+  if(troopReserve+20>d.troops){
+    d.owner='player';
+    d.troops=Math.max(5,Math.floor((troopReserve+20-d.troops)/2));
+    say('🏆 '+d.name+' rejoint ton empire !');
+  }else{
+    d.troops=Math.max(0,d.troops-10);
+    say('Le département résiste. Réessaie plus tard.');
+  }
+
+  refresh();
 }
-function economyTick(){
- const t=totals();
- game.gold+=20+t.bank*3;
- game.population=Math.min(game.popCap,game.population+1);
- update();
+
+function updateBuildingMarkers(){
+  Object.values(buildingMarkers).forEach(marker=>map.removeLayer(marker));
+  buildingMarkers={};
+
+  Object.entries(departments).forEach(([code,d])=>{
+    if(d.owner!=='player')return;
+    if(d.cities===0 && d.factories===0 && d.banks===0)return;
+
+    const label=
+      (d.cities?'🏙️'+d.cities+' ':'')+
+      (d.factories?'🏭'+d.factories+' ':'')+
+      (d.banks?'🏦'+d.banks:'');
+
+    buildingMarkers[code]=L.marker(d.center,{
+      icon:L.divIcon({
+        className:'',
+        html:'<div class="building-label">'+label+'</div>',
+        iconSize:null
+      }),
+      interactive:false
+    }).addTo(map);
+  });
 }
-function aiTick(){
- const ai=Object.entries(game.countries).filter(([n,c])=>c.owner==="ai");
- const neutral=Object.entries(game.countries).filter(([n,c])=>c.owner==="neutral");
- if(!neutral.length)return;
- const target=neutral[Math.floor(Math.random()*neutral.length)];
- target[1].owner="ai";
- target[1].troops=20+Math.floor(Math.random()*25);
- log("🔴 L'IA développe son empire : "+target[0]+".");
- update();
- updateMarkers(target[0]);
+
+function saveGame(){
+  try{
+    localStorage.setItem(saveKey,JSON.stringify({
+      money,
+      materials,
+      troopReserve,
+      startingRegion,
+      departments
+    }));
+  }catch(e){}
 }
-function save(){
- localStorage.setItem(KEY,JSON.stringify(game));
- log("💾 Partie sauvegardée sur cet appareil.");
+
+function loadSavedGame(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(saveKey));
+    if(!saved)return false;
+
+    if(!saved.departments || !saved.startingRegion)return false;
+
+    money=saved.money ?? money;
+    materials=saved.materials ?? materials;
+    troopReserve=saved.troopReserve ?? troopReserve;
+    startingRegion=saved.startingRegion;
+    departments=saved.departments;
+    return true;
+  }catch(e){
+    return false;
+  }
 }
-function help(){
- alert("ARMY EMPIRE\n\n• Sélectionne un pays sur la carte.\n• Construis des villes pour augmenter ta population.\n• Construis des usines pour lancer des trains commerciaux.\n• Les trains qui atteignent une ville ou un port rapportent de l'argent.\n• Les banques produisent des revenus réguliers.\n• Recrute des unités et développe ton empire.\n• La partie est sauvegardée sur ton appareil.");
+
+function createDepartment(feature){
+  const p=feature.properties;
+  const code=getCode(p);
+  const regionCode=getRegionCode(p);
+
+  if(!code || !REGIONS_METRO.includes(regionCode))return;
+
+  const name=getName(p);
+  const region=regionFeatures.find(f=>getCode(f.properties)===regionCode);
+  const regionName=region?getName(region.properties):'Région inconnue';
+
+  let center=[46.6,2.4];
+  try{
+    const bounds=L.geoJSON(feature).getBounds();
+    const point=bounds.getCenter();
+    center=[point.lat,point.lng];
+  }catch(e){}
+
+  departments[code]={
+    code,
+    name,
+    regionCode,
+    regionName,
+    center,
+    owner:'neutral',
+    troops:0,
+    cities:0,
+    factories:0,
+    banks:0
+  };
+
+  const layer=L.geoJSON(feature,{
+    style:{
+      fillColor:'#8493a0',
+      fillOpacity:0.65,
+      color:'#263746',
+      weight:1
+    },
+    onEachFeature:(f,l)=>{
+      l.bindTooltip(name+' ('+code+')',{sticky:true});
+      l.on('click',()=>showDepartment(code));
+    }
+  }).addTo(map);
+
+  departmentLayers[code]=layer;
 }
-initialise();
-startMap();
-update();
-setInterval(economyTick,1000);
-setInterval(trainTick,100);
-setInterval(aiTick,18000);
-setInterval(save,20000);
+
+let regionFeatures=[];
+
+function createRegionBorders(){
+  regionFeatures.forEach(feature=>{
+    const code=getCode(feature.properties);
+    if(!REGIONS_METRO.includes(code))return;
+
+    const name=getName(feature.properties);
+
+    const layer=L.geoJSON(feature,{
+      style:{
+        fillOpacity:0,
+        color:'#f1d58a',
+        weight:3,
+        opacity:0.95,
+        interactive:false
+      },
+      interactive:false
+    }).addTo(map);
+
+    regionLayers.push(layer);
+
+    try{
+      const center=layer.getBounds().getCenter();
+      const label=L.marker(center,{
+        interactive:false,
+        icon:L.divIcon({
+          className:'',
+          html:'<div class="region-label">'+name+'</div>',
+          iconSize:null
+        })
+      }).addTo(map);
+      regionLabels.push(label);
+    }catch(e){}
+  });
+}
+
+function startNewGame(){
+  const available=regionFeatures.filter(f=>
+    REGIONS_METRO.includes(getCode(f.properties))
+  );
+
+  const randomRegion=available[
+    Math.floor(Math.random()*available.length)
+  ];
+
+  startingRegion=getCode(randomRegion.properties);
+  const regionName=getName(randomRegion.properties);
+
+  Object.values(departments).forEach(d=>{
+    if(d.regionCode===startingRegion){
+      d.owner='player';
+      d.troops=10;
+    }
+  });
+
+  document.getElementById('startingRegion').textContent=regionName;
+  say('Ta région de départ est '+regionName+' ! Choisis un département pour construire.');
+
+  const firstDepartment=Object.values(departments).find(d=>
+    d.regionCode===startingRegion
+  );
+
+  if(firstDepartment){
+    selectedCode=firstDepartment.code;
+    showDepartment(selectedCode);
+    map.setView(firstDepartment.center,7);
+  }
+}
+
+function showSavedStart(){
+  const region=regionFeatures.find(f=>
+    getCode(f.properties)===startingRegion
+  );
+
+  document.getElementById('startingRegion').textContent=
+    region?getName(region.properties):'Région chargée';
+
+  const first=Object.values(departments).find(d=>d.owner==='player');
+  if(first){
+    selectedCode=first.code;
+    showDepartment(selectedCode);
+  }
+  say('Partie chargée. Continue à développer ton empire !');
+}
+
+async function start(){
+  try{
+    say('Chargement des départements et des régions...');
+
+    const [depResponse,regResponse]=await Promise.all([
+      fetch(URL_DEPARTEMENTS),
+      fetch(URL_REGIONS)
+    ]);
+
+    if(!depResponse.ok || !regResponse.ok){
+      throw new Error('Données géographiques indisponibles');
+    }
+
+    const [depData,regData]=await Promise.all([
+      depResponse.json(),
+      regResponse.json()
+    ]);
+
+    regionFeatures=regData.features.filter(f=>
+      REGIONS_METRO.includes(getCode(f.properties))
+    );
+
+    depData.features.forEach(createDepartment);
+
+    createRegionBorders();
+
+    const saved=loadSavedGame();
+
+    if(saved){
+      showSavedStart();
+    }else{
+      startNewGame();
+    }
+
+    updateAllDepartmentStyles();
+    updateBuildingMarkers();
+    updateResources();
+
+    const franceBounds=L.latLngBounds([]);
+    Object.values(departmentLayers).forEach(layer=>{
+      franceBounds.extend(layer.getBounds());
+    });
+
+    if(franceBounds.isValid()){
+      map.fitBounds(franceBounds,{padding:[20,20]});
+    }
+
+    if(selectedCode){
+      setTimeout(()=>{
+        map.invalidateSize();
+        showDepartment(selectedCode);
+      },300);
+    }
+
+  }catch(error){
+    console.error(error);
+    say('Impossible de charger la carte. Vérifie ta connexion internet et recharge la page.');
+  }
+}
+
+setInterval(()=>{
+  let income=0;
+  let production=0;
+
+  Object.values(departments).forEach(d=>{
+    if(d.owner==='player'){
+      income+=d.cities*8;
+      income+=d.banks*5;
+      production+=d.factories*5;
+    }
+  });
+
+  money+=income;
+  materials+=production;
+  updateResources();
+  saveGame();
+},1000);
+
+window.addEventListener('resize',()=>map.invalidateSize());
+
+start();
 </script>
 </body>
 </html>

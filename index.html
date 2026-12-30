@@ -4,592 +4,825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARMY EMPIRE - France</title>
+<title>ARMY EMPIRE</title>
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101923;color:#edf4fa;font-family:Arial,sans-serif;overflow:hidden}
-header{height:65px;background:#172635;border-bottom:2px solid #30475b;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px}
-.logo{font-size:21px;font-weight:900;color:#65c7ff;white-space:nowrap}
-.resources{display:flex;gap:10px}
-.resource{background:#24394b;padding:9px 14px;border-radius:9px;font-weight:bold;white-space:nowrap}
-main{height:calc(100vh - 65px);display:grid;grid-template-columns:205px minmax(200px,1fr) 225px;gap:8px;padding:8px}
-.panel{background:#192a39;border:1px solid #30475b;border-radius:12px;padding:12px;min-height:0;overflow:auto}
-h2{font-size:16px;margin:0 0 12px;color:#75caff}
-h3{font-size:14px;margin:12px 0 7px;color:#a9c5d9}
-button{width:100%;border:0;border-radius:8px;padding:11px 7px;margin:4px 0;background:#285474;color:white;font-size:13px;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.build{background:#28734e}
-.attack{background:#a53e3e}
-.recruit{background:#7655a9}
-.info{background:#22394b;border-radius:8px;padding:9px;margin:7px 0;font-size:13px;line-height:1.5}
-.small{font-size:11px;color:#a9bdcc;line-height:1.5}
-#map{height:100%;width:100%;border-radius:12px;background:#174d70}
-.mapbox{min-width:0;min-height:0;position:relative}
-.maplabel{position:absolute;z-index:500;top:10px;left:10px;background:#142433e8;padding:8px 12px;border-radius:8px;font-size:12px;pointer-events:none}
-.stat{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}
-#countryName{font-size:19px;font-weight:bold;color:#fff}
-#status{font-size:12px;color:#b9d1e2;line-height:1.5;margin-top:8px}
-.leaflet-container{font-family:Arial}
-.region-label{color:white;font-size:11px;font-weight:bold;text-shadow:1px 1px 3px #000,-1px -1px 3px #000;text-align:center;white-space:nowrap}
-.building-label{background:#142433ee;border:1px solid #9cc9e5;border-radius:7px;padding:4px 6px;color:white;font-size:11px;white-space:nowrap}
-@media(max-width:850px){
- main{grid-template-columns:165px minmax(180px,1fr) 185px;gap:5px;padding:5px}
- .panel{padding:8px}
- .resource{padding:8px;font-size:12px}
- .logo{font-size:17px}
- button{padding:9px 4px;font-size:12px}
+body{
+ margin:0;background:#101722;color:#edf2f7;
+ font-family:Arial,sans-serif;overflow:hidden
 }
-@media(orientation:portrait){
+header{
+ height:64px;background:#172333;border-bottom:2px solid #34465c;
+ display:flex;align-items:center;justify-content:space-around;
+ gap:8px;padding:8px;flex-wrap:wrap
+}
+.logo{font-size:21px;font-weight:bold;color:#f4c95d}
+.resource{font-size:14px;font-weight:bold}
+main{
+ height:calc(100vh - 64px);
+ display:grid;grid-template-columns:230px minmax(250px,1fr) 250px;
+ gap:8px;padding:8px
+}
+.panel{
+ background:#192536;border:1px solid #34465c;border-radius:9px;
+ padding:12px;overflow-y:auto;min-width:0
+}
+.panel h2{
+ font-size:17px;color:#f4c95d;margin:4px 0 12px
+}
+.panel h3{font-size:14px;color:#b9c9dc;margin:16px 0 7px}
+button{
+ width:100%;padding:11px 8px;margin:4px 0;
+ background:#30465f;color:white;border:1px solid #526b87;
+ border-radius:6px;font-size:13px;font-weight:bold;cursor:pointer
+}
+button:active{transform:scale(.98)}
+button:hover{background:#405e7e}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:#a87922;border-color:#e4b94f}
+button.primary:hover{background:#c18c2d}
+button.danger{background:#713d42;border-color:#a75c62}
+.info{
+ background:#101a28;padding:9px;border-radius:6px;
+ margin:7px 0;font-size:13px;line-height:1.6
+}
+.small{font-size:11px;color:#aab8c8;line-height:1.5}
+#map{
+ height:100%;width:100%;min-height:300px;
+ background:#e8edf0;border-radius:8px;z-index:1
+}
+.map-wrap{position:relative;min-width:0;min-height:0}
+#mapStatus{
+ position:absolute;z-index:500;top:10px;left:50%;
+ transform:translateX(-50%);background:#172333;
+ color:white;padding:8px 12px;border-radius:6px;
+ font-size:12px;max-width:90%;text-align:center;
+ box-shadow:0 2px 8px #0005
+}
+.statline{
+ display:flex;justify-content:space-between;gap:8px;
+ border-bottom:1px solid #34465c;padding:6px 0;font-size:12px
+}
+.dept-label{
+ color:#14202d;font-size:10px;font-weight:900;
+ text-shadow:0 1px 2px white,1px 0 2px white,-1px 0 2px white;
+ white-space:nowrap;pointer-events:none
+}
+.region-label{
+ color:#26384b;font-size:12px;font-weight:900;
+ text-shadow:0 1px 3px white,1px 0 3px white,-1px 0 3px white;
+ white-space:nowrap;pointer-events:none
+}
+.leaflet-tooltip.dept-label,
+.leaflet-tooltip.region-label{
+ background:transparent;border:0;box-shadow:none;padding:0
+}
+.leaflet-tooltip.dept-label:before,
+.leaflet-tooltip.region-label:before{display:none}
+.legend{
+ display:flex;gap:8px;flex-wrap:wrap;font-size:11px;
+ margin:8px 0;color:#d1dce8
+}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+#message{color:#f4c95d;font-size:12px;line-height:1.5;min-height:30px}
+@media(max-width:800px){
  body{overflow:auto}
- header{height:auto;min-height:65px;flex-wrap:wrap}
- main{height:auto;min-height:calc(100vh - 65px);grid-template-columns:1fr;grid-template-rows:auto 55vh auto}
- .panel{overflow:visible}
- .mapbox{min-height:55vh}
+ header{height:auto;min-height:64px}
+ main{
+  height:auto;min-height:calc(100vh - 75px);
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto minmax(480px,65vh)
+ }
+ .map-wrap{grid-column:1 / -1;grid-row:1}
+ #map{height:65vh;min-height:480px}
+ .panel{min-height:300px}
+}
+@media(max-width:480px){
+ main{grid-template-columns:1fr;grid-template-rows:minmax(430px,60vh) auto auto}
+ .map-wrap{grid-column:1;grid-row:1}
+ #map{height:60vh;min-height:430px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="logo">🇫🇷 ARMY EMPIRE</div>
-  <div class="resources">
-    <div class="resource">💰 <span id="money">2500</span></div>
-    <div class="resource">⚙️ <span id="materials">500</span></div>
-    <div class="resource">🪖 <span id="troops">100</span></div>
-  </div>
+ <div class="logo">⚔ ARMY EMPIRE</div>
+ <div class="resource">💰 <span id="money">2500</span></div>
+ <div class="resource">🧱 <span id="materials">500</span></div>
+ <div class="resource">🪖 <span id="troops">0</span></div>
+ <div class="resource">📍 <span id="owned">0</span> territoires</div>
 </header>
 
 <main>
-  <section class="panel">
-    <h2>🏗️ CONSTRUIRE</h2>
-    <button class="build" onclick="build('city')">🏙️ Construire une ville — 500</button>
-    <button class="build" onclick="build('factory')">🏭 Construire une usine — 700</button>
-    <button class="build" onclick="build('bank')">🏦 Construire une banque — 600</button>
 
-    <h3>Armée</h3>
-    <button class="recruit" onclick="recruit()">🪖 Recruter 25 soldats — 300</button>
-    <button class="attack" onclick="attack()">⚔️ Étendre mon territoire</button>
+<!-- PANNEAU GAUCHE -->
+<section class="panel">
+ <h2>🏗️ Construction</h2>
 
-    <div class="info">
-      <b>Comment jouer ?</b>
-      <p class="small">
-        1. Une région française t'est attribuée au hasard.<br>
-        2. Clique sur un département de ta région.<br>
-        3. Construis tes bâtiments dans le département choisi.<br>
-        4. Développe ton économie et étends ton territoire.
-      </p>
-    </div>
+ <button onclick="build('city')">🏙️ Construire une ville — 500 €</button>
+ <button onclick="build('factory')">🏭 Construire une usine — 700 € / 100 🧱</button>
+ <button onclick="build('bank')">🏦 Construire une banque — 600 €</button>
 
-    <div class="info">
-      <b>Production</b>
-      <div class="small">
-        🏙️ Ville : +8 argent / seconde<br>
-        🏭 Usine : +5 matériaux / seconde<br>
-        🏦 Banque : +5 argent / seconde
-      </div>
-    </div>
-  </section>
+ <h3>Économie</h3>
+ <div class="info">
+  <div class="statline"><span>Revenus / seconde</span><b id="income">0 €</b></div>
+  <div class="statline"><span>Matériaux / seconde</span><b id="production">0</b></div>
+ </div>
 
-  <div class="mapbox">
-    <div class="maplabel">🟢 Ton territoire &nbsp; ⚪ Territoire libre</div>
-    <div id="map"></div>
-  </div>
+ <h3>Développement</h3>
+ <button onclick="recruit()">🪖 Recruter 10 unités — 300 €</button>
+ <button class="primary" onclick="expand()">🗺️ Développer mon territoire</button>
 
-  <section class="panel">
-    <h2>📍 TERRITOIRE</h2>
-    <div id="countryName">Chargement de la France...</div>
-    <div class="info">
-      <div class="stat"><span>Région :</span><b id="regionName">—</b></div>
-      <div class="stat"><span>Contrôle :</span><b id="owner">—</b></div>
-      <div class="stat"><span>Soldats :</span><b id="countryTroops">—</b></div>
-      <div class="stat"><span>Villes :</span><b id="cities">—</b></div>
-      <div class="stat"><span>Usines :</span><b id="factories">—</b></div>
-      <div class="stat"><span>Banques :</span><b id="banks">—</b></div>
-    </div>
-    <div class="info">
-      <b>Ta région de départ</b>
-      <div id="startingRegion" class="small">Tirage au sort...</div>
-    </div>
-    <div id="status">Chargement de la carte française...</div>
-  </section>
+ <div class="small">
+  Pour développer ton territoire, sélectionne d'abord un département neutre sur la carte.
+ </div>
+
+ <h3>Partie</h3>
+ <button onclick="saveGame()">💾 Sauvegarder</button>
+ <button class="danger" onclick="newGame()">🔄 Nouvelle partie</button>
+
+ <h3>État du jeu</h3>
+ <div id="message">Chargement de la carte...</div>
+
+ <div class="legend">
+  <span><i class="dot" style="background:#438bd1"></i>Toi</span>
+  <span><i class="dot" style="background:#b8c2ce"></i>Neutre</span>
+ </div>
+</section>
+
+<!-- CARTE -->
+<div class="map-wrap">
+ <div id="map"></div>
+ <div id="mapStatus">Chargement de la carte de France...</div>
+</div>
+
+<!-- PANNEAU DROIT -->
+<section class="panel">
+ <h2>📍 Département sélectionné</h2>
+ <div class="info">
+  <div id="deptName" style="font-size:17px;font-weight:bold">Aucun département</div>
+  <div id="deptCode" class="small">Clique sur un département</div>
+  <div id="deptRegion" class="small"></div>
+ </div>
+
+ <h3>Informations</h3>
+ <div class="info">
+  <div class="statline"><span>Propriétaire</span><b id="deptOwner">-</b></div>
+  <div class="statline"><span>Unités</span><b id="deptTroops">0</b></div>
+  <div class="statline"><span>Villes</span><b id="deptCities">0</b></div>
+  <div class="statline"><span>Usines</span><b id="deptFactories">0</b></div>
+  <div class="statline"><span>Banques</span><b id="deptBanks">0</b></div>
+ </div>
+
+ <h3>Production du département</h3>
+ <div class="info">
+  <div class="statline"><span>Argent / seconde</span><b id="deptIncome">0 €</b></div>
+  <div class="statline"><span>Matériaux / seconde</span><b id="deptProduction">0</b></div>
+ </div>
+
+ <div class="small">
+  Sélectionne un département pour voir ses informations. Les constructions sont possibles uniquement sur tes territoires.
+ </div>
+</section>
+
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const map=L.map('map',{worldCopyJump:false}).setView([46.6,2.4],6);
+"use strict";
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{
-  attribution:'© OpenStreetMap © CARTO',
-  maxZoom:10
-}).addTo(map);
+/* ============================
+   DONNÉES ET CONFIGURATION
+============================ */
 
-const URL_DEPARTEMENTS='https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements.geojson';
-const URL_REGIONS='https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/regions.geojson';
+const SAVE_KEY = "armyEmpireFranceV11";
 
-// Codes des 13 régions métropolitaines.
-const REGIONS_METRO=[
-  '11','24','27','28','32','44','52',
-  '53','75','76','84','93','94'
-];
+const DEPARTMENTS_URL =
+ "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-version-simplifiee.geojson";
 
-let money=2500;
-let materials=500;
-let troopReserve=100;
-let selectedCode=null;
-let startingRegion=null;
-let departments={};
-let departmentLayers={};
-let regionLayers=[];
-let buildingMarkers={};
-let regionLabels=[];
+const REGIONS_URL =
+ "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/regions-version-simplifiee.geojson";
 
-const saveKey='armyEmpireFranceV1';
+const REGION_DEPARTMENTS = {
+ "11":["75","77","78","91","92","93","94","95"],
+ "24":["18","28","36","37","41","45"],
+ "27":["21","25","39","58","70","71","89","90"],
+ "28":["14","27","50","61","76"],
+ "32":["02","59","60","62","80"],
+ "44":["08","10","51","52","54","55","57","67","68","88"],
+ "52":["44","49","53","72","85"],
+ "53":["22","29","35","56"],
+ "75":["16","17","19","23","24","33","40","47","64","79","86","87"],
+ "76":["09","11","12","30","31","32","34","46","48","65","66","81","82"],
+ "84":["01","03","07","15","26","38","42","43","63","69","73","74"],
+ "93":["04","05","06","13","83","84"],
+ "94":["2A","2B"]
+};
 
-function say(message){
-  document.getElementById('status').textContent=message;
+const REGION_COLORS = {
+ "11":"#d9b4e8","24":"#f1d49a","27":"#c3dca9",
+ "28":"#a9d8e9","32":"#e7b6b6","44":"#b9c7e9",
+ "52":"#f1c49b","53":"#a9dfd0","75":"#e5c1a8",
+ "76":"#c7b9e8","84":"#b7d9a8","93":"#f0d99c",
+ "94":"#a9d6d5"
+};
+
+let map;
+let departmentLayer;
+let regionLayer;
+let departments = {};
+let regions = {};
+let selectedCode = null;
+let startingRegion = null;
+let money = 2500;
+let materials = 500;
+let initialized = false;
+
+/* ============================
+   OUTILS
+============================ */
+
+function setMessage(text){
+ document.getElementById("message").textContent = text;
 }
 
-function updateResources(){
-  document.getElementById('money').textContent=Math.floor(money);
-  document.getElementById('materials').textContent=Math.floor(materials);
-  document.getElementById('troops').textContent=troopReserve;
-}
-
-function getName(properties){
-  return properties.nom || properties.name || properties.NAME || 'Territoire';
-}
-
-function getCode(properties){
-  return String(properties.code || properties.CODE || '');
-}
-
-function getRegionCode(properties){
-  return String(properties.codeRegion || properties.code_region || '');
-}
-
-function territoryColor(department){
-  return department.owner==='player'?'#269b62':'#8493a0';
-}
-
-function styleDepartment(code){
-  const layer=departmentLayers[code];
-  const department=departments[code];
-  if(!layer || !department)return;
-
-  const isSelected=code===selectedCode;
-
-  layer.setStyle({
-    fillColor:territoryColor(department),
-    fillOpacity:isSelected?0.85:0.65,
-    color:isSelected?'#ffffff':'#263746',
-    weight:isSelected?3:1
-  });
-}
-
-function updateAllDepartmentStyles(){
-  Object.keys(departmentLayers).forEach(styleDepartment);
-}
-
-function showDepartment(code){
-  if(!departments[code])return;
-
-  selectedCode=code;
-  const d=departments[code];
-
-  document.getElementById('countryName').textContent=
-    d.name+' ('+d.code+')';
-  document.getElementById('regionName').textContent=d.regionName;
-  document.getElementById('owner').textContent=
-    d.owner==='player'?'Ton empire':'Libre';
-  document.getElementById('countryTroops').textContent=d.troops;
-  document.getElementById('cities').textContent=d.cities;
-  document.getElementById('factories').textContent=d.factories;
-  document.getElementById('banks').textContent=d.banks;
-
-  updateAllDepartmentStyles();
-}
-
-function refresh(){
-  updateResources();
-  if(selectedCode)showDepartment(selectedCode);
-  updateBuildingMarkers();
-  saveGame();
-}
-
-function build(type){
-  if(!selectedCode){
-    say('Choisis d’abord un département sur la carte.');
-    return;
+function property(props, names){
+ for(const name of names){
+  if(props[name] !== undefined && props[name] !== null){
+   return props[name];
   }
-
-  const d=departments[selectedCode];
-
-  if(d.owner!=='player'){
-    say('Tu peux construire uniquement dans tes départements.');
-    return;
-  }
-
-  if(type==='city'){
-    if(money<500){say('Pas assez d’argent.');return;}
-    money-=500;
-    d.cities++;
-    say('🏙️ Ville construite dans '+d.name+' !');
-  }
-
-  if(type==='factory'){
-    if(money<700 || materials<100){
-      say('Il faut 700 argent et 100 matériaux.');
-      return;
-    }
-    money-=700;
-    materials-=100;
-    d.factories++;
-    say('🏭 Usine construite dans '+d.name+' !');
-  }
-
-  if(type==='bank'){
-    if(money<600){
-      say('Il faut 600 argent pour construire une banque.');
-      return;
-    }
-    money-=600;
-    d.banks++;
-    say('🏦 Banque construite dans '+d.name+' !');
-  }
-
-  refresh();
+ }
+ return "";
 }
 
-function recruit(){
-  if(!selectedCode){
-    say('Choisis un département.');
-    return;
-  }
-
-  const d=departments[selectedCode];
-
-  if(d.owner!=='player'){
-    say('Choisis un de tes départements.');
-    return;
-  }
-
-  if(money<300){
-    say('Pas assez d’argent.');
-    return;
-  }
-
-  money-=300;
-  d.troops+=25;
-  troopReserve+=25;
-
-  say('25 soldats ajoutés dans '+d.name+' !');
-  refresh();
+function formatNumber(number){
+ return Math.floor(number).toLocaleString("fr-FR");
 }
 
-function attack(){
-  if(!selectedCode){
-    say('Choisis un département sur la carte.');
-    return;
+function getDepartmentRegion(code){
+ for(const regionCode in REGION_DEPARTMENTS){
+  if(REGION_DEPARTMENTS[regionCode].includes(code)){
+   return regionCode;
   }
+ }
+ return null;
+}
 
-  const d=departments[selectedCode];
+function getRegionName(code){
+ return regions[code]?.name || "Région inconnue";
+}
 
-  if(d.owner==='player'){
-    say('Ce département est déjà dans ton empire.');
-    return;
+function ownedDepartments(){
+ return Object.values(departments).filter(d => d.owner === "player");
+}
+
+function totalTroops(){
+ return ownedDepartments().reduce((sum,d)=>sum+d.troops,0);
+}
+
+function calculateIncome(){
+ return ownedDepartments().reduce(
+  (sum,d)=>sum+d.cities*8+d.banks*5,0
+ );
+}
+
+function calculateProduction(){
+ return ownedDepartments().reduce(
+  (sum,d)=>sum+d.factories*5,0
+ );
+}
+
+function selectedDepartment(){
+ return selectedCode ? departments[selectedCode] : null;
+}
+
+/* ============================
+   CARTE
+============================ */
+
+function createMap(){
+ map = L.map("map",{
+  zoomControl:true,
+  preferCanvas:true,
+  minZoom:4,
+  maxZoom:11
+ });
+
+ L.tileLayer(
+  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+  {
+   attribution:'&copy; OpenStreetMap &copy; CARTO',
+   subdomains:"abcd",
+   maxZoom:20
   }
+ ).addTo(map);
 
-  if(troopReserve<20){
-    say('Il te faut au moins 20 soldats disponibles.');
-    return;
+ departmentLayer = L.geoJSON(null,{
+  style:departmentStyle,
+  onEachFeature:departmentEvents
+ }).addTo(map);
+
+ regionLayer = L.geoJSON(null,{
+  style:regionStyle,
+  interactive:false
+ }).addTo(map);
+
+ map.on("zoomend",updateLabelVisibility);
+
+ setTimeout(()=>map.invalidateSize(),300);
+}
+
+function departmentStyle(feature){
+ const code = String(property(feature.properties,["code","CODE"]));
+ const dept = departments[code];
+
+ let fill = "#c5ced8";
+
+ if(dept && dept.owner === "player"){
+  fill = "#438bd1";
+ }
+
+ if(code === selectedCode){
+  return {
+   color:"#ffcf43",
+   weight:4,
+   opacity:1,
+   fillColor:fill,
+   fillOpacity:0.95
+  };
+ }
+
+ return {
+  color:"#53677b",
+  weight:1.1,
+  opacity:0.9,
+  fillColor:fill,
+  fillOpacity:0.88
+ };
+}
+
+function regionStyle(feature){
+ const code = String(property(feature.properties,["code","CODE"]));
+ return {
+  color:"#25384d",
+  weight:3.5,
+  opacity:0.95,
+  fillOpacity:0
+ };
+}
+
+function departmentEvents(feature,layer){
+ const props = feature.properties || {};
+ const code = String(property(props,["code","CODE"]));
+ const name = String(property(props,["nom","name","NOM"]) || "Département");
+
+ layer.on("click",()=>{
+  selectDepartment(code);
+ });
+
+ layer.bindTooltip(code,{
+  permanent:true,
+  direction:"center",
+  className:"dept-label",
+  opacity:1
+ });
+
+ layer.bindPopup(
+  "<b>"+name+"</b><br>Département "+code
+ );
+}
+
+function updateLabelVisibility(){
+ if(!map) return;
+ const zoom = map.getZoom();
+
+ document.querySelectorAll(".dept-label").forEach(el=>{
+  el.style.display = zoom >= 6 ? "block" : "none";
+ });
+
+ document.querySelectorAll(".region-label").forEach(el=>{
+  el.style.display = zoom < 6 ? "block" : "none";
+ });
+}
+
+function drawRegions(data){
+ regionLayer.clearLayers();
+ regions = {};
+
+ data.features.forEach(feature=>{
+  const props = feature.properties || {};
+  const code = String(property(props,["code","CODE"]));
+  const name = String(property(props,["nom","name","NOM"]));
+
+  if(!REGION_DEPARTMENTS[code]) return;
+
+  regions[code] = {name,feature};
+ });
+
+ const features = data.features.filter(feature=>{
+  const code = String(property(feature.properties || {},["code","CODE"]));
+  return !!REGION_DEPARTMENTS[code];
+ });
+
+ regionLayer.addData(features);
+
+ features.forEach(feature=>{
+  const code = String(property(feature.properties || {},["code","CODE"]));
+  const name = getRegionName(code);
+  const bounds = L.geoJSON(feature).getBounds();
+
+  if(bounds.isValid()){
+   const center = bounds.getCenter();
+   L.marker(center,{
+    interactive:false,
+    icon:L.divIcon({
+     className:"region-label",
+     html:name,
+     iconSize:null
+    })
+   }).addTo(map);
   }
+ });
+}
 
-  troopReserve-=20;
+function drawDepartments(data){
+ departments = {};
 
-  if(troopReserve+20>d.troops){
-    d.owner='player';
-    d.troops=Math.max(5,Math.floor((troopReserve+20-d.troops)/2));
-    say('🏆 '+d.name+' rejoint ton empire !');
+ const features = data.features.filter(feature=>{
+  const props = feature.properties || {};
+  const code = String(property(props,["code","CODE"]));
+  return !!getDepartmentRegion(code);
+ });
+
+ features.forEach(feature=>{
+  const props = feature.properties || {};
+  const code = String(property(props,["code","CODE"]));
+  const name = String(property(props,["nom","name","NOM"]) || "Département");
+  const regionCode = getDepartmentRegion(code);
+
+  departments[code] = {
+   code,
+   name,
+   regionCode,
+   owner:"neutral",
+   troops:5,
+   cities:0,
+   factories:0,
+   banks:0
+  };
+ });
+
+ departmentLayer.addData(features);
+
+ return features;
+}
+
+/* ============================
+   PARTIE ET SAUVEGARDE
+============================ */
+
+function startNewGame(){
+ const regionCodes = Object.keys(REGION_DEPARTMENTS);
+ startingRegion = regionCodes[Math.floor(Math.random()*regionCodes.length)];
+
+ Object.values(departments).forEach(d=>{
+  if(d.regionCode === startingRegion){
+   d.owner = "player";
+   d.troops = 10;
   }else{
-    d.troops=Math.max(0,d.troops-10);
-    say('Le département résiste. Réessaie plus tard.');
+   d.owner = "neutral";
+   d.troops = 5;
   }
+ });
 
-  refresh();
-}
+ money = 2500;
+ materials = 500;
 
-function updateBuildingMarkers(){
-  Object.values(buildingMarkers).forEach(marker=>map.removeLayer(marker));
-  buildingMarkers={};
+ const first = Object.values(departments).find(
+  d=>d.regionCode === startingRegion
+ );
 
-  Object.entries(departments).forEach(([code,d])=>{
-    if(d.owner!=='player')return;
-    if(d.cities===0 && d.factories===0 && d.banks===0)return;
+ selectedCode = first ? first.code : null;
 
-    const label=
-      (d.cities?'🏙️'+d.cities+' ':'')+
-      (d.factories?'🏭'+d.factories+' ':'')+
-      (d.banks?'🏦'+d.banks:'');
+ updateAll();
+ refreshMap();
+ if(selectedCode) showDepartment();
+ saveGame();
 
-    buildingMarkers[code]=L.marker(d.center,{
-      icon:L.divIcon({
-        className:'',
-        html:'<div class="building-label">'+label+'</div>',
-        iconSize:null
-      }),
-      interactive:false
-    }).addTo(map);
-  });
+ setMessage("Nouvelle partie ! Ta région de départ est "+getRegionName(startingRegion)+".");
 }
 
 function saveGame(){
-  try{
-    localStorage.setItem(saveKey,JSON.stringify({
-      money,
-      materials,
-      troopReserve,
-      startingRegion,
-      departments
-    }));
-  }catch(e){}
+ if(!initialized) return;
+
+ const save = {
+  version:11,
+  money,
+  materials,
+  startingRegion,
+  selectedCode,
+  departments
+ };
+
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(save));
+  setMessage("Partie sauvegardée automatiquement.");
+ }catch(error){
+  setMessage("Impossible de sauvegarder : stockage indisponible.");
+ }
 }
 
-function loadSavedGame(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(saveKey));
-    if(!saved)return false;
+function loadGame(){
+ try{
+  const raw = localStorage.getItem(SAVE_KEY);
+  if(!raw) return false;
 
-    if(!saved.departments || !saved.startingRegion)return false;
+  const save = JSON.parse(raw);
+  if(!save || save.version !== 11 || !save.departments) return false;
 
-    money=saved.money ?? money;
-    materials=saved.materials ?? materials;
-    troopReserve=saved.troopReserve ?? troopReserve;
-    startingRegion=saved.startingRegion;
-    departments=saved.departments;
-    return true;
-  }catch(e){
-    return false;
-  }
-}
+  money = Number(save.money) || 0;
+  materials = Number(save.materials) || 0;
+  startingRegion = save.startingRegion || null;
 
-function createDepartment(feature){
-  const p=feature.properties;
-  const code=getCode(p);
-  const regionCode=getRegionCode(p);
-
-  if(!code || !REGIONS_METRO.includes(regionCode))return;
-
-  const name=getName(p);
-  const region=regionFeatures.find(f=>getCode(f.properties)===regionCode);
-  const regionName=region?getName(region.properties):'Région inconnue';
-
-  let center=[46.6,2.4];
-  try{
-    const bounds=L.geoJSON(feature).getBounds();
-    const point=bounds.getCenter();
-    center=[point.lat,point.lng];
-  }catch(e){}
-
-  departments[code]={
-    code,
-    name,
-    regionCode,
-    regionName,
-    center,
-    owner:'neutral',
-    troops:0,
-    cities:0,
-    factories:0,
-    banks:0
-  };
-
-  const layer=L.geoJSON(feature,{
-    style:{
-      fillColor:'#8493a0',
-      fillOpacity:0.65,
-      color:'#263746',
-      weight:1
-    },
-    onEachFeature:(f,l)=>{
-      l.bindTooltip(name+' ('+code+')',{sticky:true});
-      l.on('click',()=>showDepartment(code));
-    }
-  }).addTo(map);
-
-  departmentLayers[code]=layer;
-}
-
-let regionFeatures=[];
-
-function createRegionBorders(){
-  regionFeatures.forEach(feature=>{
-    const code=getCode(feature.properties);
-    if(!REGIONS_METRO.includes(code))return;
-
-    const name=getName(feature.properties);
-
-    const layer=L.geoJSON(feature,{
-      style:{
-        fillOpacity:0,
-        color:'#f1d58a',
-        weight:3,
-        opacity:0.95,
-        interactive:false
-      },
-      interactive:false
-    }).addTo(map);
-
-    regionLayers.push(layer);
-
-    try{
-      const center=layer.getBounds().getCenter();
-      const label=L.marker(center,{
-        interactive:false,
-        icon:L.divIcon({
-          className:'',
-          html:'<div class="region-label">'+name+'</div>',
-          iconSize:null
-        })
-      }).addTo(map);
-      regionLabels.push(label);
-    }catch(e){}
-  });
-}
-
-function startNewGame(){
-  const available=regionFeatures.filter(f=>
-    REGIONS_METRO.includes(getCode(f.properties))
-  );
-
-  const randomRegion=available[
-    Math.floor(Math.random()*available.length)
-  ];
-
-  startingRegion=getCode(randomRegion.properties);
-  const regionName=getName(randomRegion.properties);
-
-  Object.values(departments).forEach(d=>{
-    if(d.regionCode===startingRegion){
-      d.owner='player';
-      d.troops=10;
-    }
+  Object.keys(departments).forEach(code=>{
+   if(save.departments[code]){
+    const old = save.departments[code];
+    departments[code] = {
+     ...departments[code],
+     owner:old.owner === "player" ? "player" : "neutral",
+     troops:Number(old.troops)||0,
+     cities:Number(old.cities)||0,
+     factories:Number(old.factories)||0,
+     banks:Number(old.banks)||0
+    };
+   }
   });
 
-  document.getElementById('startingRegion').textContent=regionName;
-  say('Ta région de départ est '+regionName+' ! Choisis un département pour construire.');
+  selectedCode = departments[save.selectedCode]
+   ? save.selectedCode
+   : Object.keys(departments)[0];
 
-  const firstDepartment=Object.values(departments).find(d=>
-    d.regionCode===startingRegion
-  );
-
-  if(firstDepartment){
-    selectedCode=firstDepartment.code;
-    showDepartment(selectedCode);
-    map.setView(firstDepartment.center,7);
-  }
+  return true;
+ }catch(error){
+  console.warn("Sauvegarde illisible",error);
+  return false;
+ }
 }
 
-function showSavedStart(){
-  const region=regionFeatures.find(f=>
-    getCode(f.properties)===startingRegion
-  );
-
-  document.getElementById('startingRegion').textContent=
-    region?getName(region.properties):'Région chargée';
-
-  const first=Object.values(departments).find(d=>d.owner==='player');
-  if(first){
-    selectedCode=first.code;
-    showDepartment(selectedCode);
-  }
-  say('Partie chargée. Continue à développer ton empire !');
+function newGame(){
+ if(!confirm("Commencer une nouvelle partie ? L'ancienne sauvegarde sera remplacée.")){
+  return;
+ }
+ startNewGame();
 }
 
-async function start(){
-  try{
-    say('Chargement des départements et des régions...');
+/* ============================
+   SÉLECTION ET AFFICHAGE
+============================ */
 
-    const [depResponse,regResponse]=await Promise.all([
-      fetch(URL_DEPARTEMENTS),
-      fetch(URL_REGIONS)
-    ]);
+function selectDepartment(code){
+ if(!departments[code]) return;
 
-    if(!depResponse.ok || !regResponse.ok){
-      throw new Error('Données géographiques indisponibles');
-    }
-
-    const [depData,regData]=await Promise.all([
-      depResponse.json(),
-      regResponse.json()
-    ]);
-
-    regionFeatures=regData.features.filter(f=>
-      REGIONS_METRO.includes(getCode(f.properties))
-    );
-
-    depData.features.forEach(createDepartment);
-
-    createRegionBorders();
-
-    const saved=loadSavedGame();
-
-    if(saved){
-      showSavedStart();
-    }else{
-      startNewGame();
-    }
-
-    updateAllDepartmentStyles();
-    updateBuildingMarkers();
-    updateResources();
-
-    const franceBounds=L.latLngBounds([]);
-    Object.values(departmentLayers).forEach(layer=>{
-      franceBounds.extend(layer.getBounds());
-    });
-
-    if(franceBounds.isValid()){
-      map.fitBounds(franceBounds,{padding:[20,20]});
-    }
-
-    if(selectedCode){
-      setTimeout(()=>{
-        map.invalidateSize();
-        showDepartment(selectedCode);
-      },300);
-    }
-
-  }catch(error){
-    console.error(error);
-    say('Impossible de charger la carte. Vérifie ta connexion internet et recharge la page.');
-  }
+ selectedCode = code;
+ showDepartment();
+ refreshMap();
+ saveGame();
 }
 
-setInterval(()=>{
-  let income=0;
-  let production=0;
+function showDepartment(){
+ const d = selectedDepartment();
+ if(!d) return;
 
-  Object.values(departments).forEach(d=>{
-    if(d.owner==='player'){
-      income+=d.cities*8;
-      income+=d.banks*5;
-      production+=d.factories*5;
-    }
-  });
+ document.getElementById("deptName").textContent = d.name;
+ document.getElementById("deptCode").textContent = "Code : "+d.code;
+ document.getElementById("deptRegion").textContent =
+  "Région : "+getRegionName(d.regionCode);
 
-  money+=income;
-  materials+=production;
-  updateResources();
-  saveGame();
-},1000);
+ document.getElementById("deptOwner").textContent =
+  d.owner === "player" ? "Toi" : "Neutre";
 
-window.addEventListener('resize',()=>map.invalidateSize());
+ document.getElementById("deptTroops").textContent = d.troops;
+ document.getElementById("deptCities").textContent = d.cities;
+ document.getElementById("deptFactories").textContent = d.factories;
+ document.getElementById("deptBanks").textContent = d.banks;
 
-start();
+ document.getElementById("deptIncome").textContent =
+  (d.cities*8+d.banks*5)+" €";
+
+ document.getElementById("deptProduction").textContent =
+  d.factories*5;
+}
+
+function refreshMap(){
+ if(!departmentLayer) return;
+ departmentLayer.setStyle(departmentStyle);
+}
+
+function updateAll(){
+ document.getElementById("money").textContent = formatNumber(money);
+ document.getElementById("materials").textContent = formatNumber(materials);
+ document.getElementById("troops").textContent = formatNumber(totalTroops());
+ document.getElementById("owned").textContent = ownedDepartments().length;
+ document.getElementById("income").textContent = calculateIncome()+" €";
+ document.getElementById("production").textContent = calculateProduction();
+
+ if(selectedDepartment()) showDepartment();
+}
+
+/* ============================
+   CONSTRUCTIONS
+============================ */
+
+function build(type){
+ const d = selectedDepartment();
+
+ if(!d){
+  setMessage("Sélectionne d'abord un département.");
+  return;
+ }
+
+ if(d.owner !== "player"){
+  setMessage("Tu dois sélectionner un de tes départements.");
+  return;
+ }
+
+ const costs = {
+  city:{money:500,materials:0,label:"ville"},
+  factory:{money:700,materials:100,label:"usine"},
+  bank:{money:600,materials:0,label:"banque"}
+ };
+
+ const cost = costs[type];
+ if(!cost) return;
+
+ if(money < cost.money || materials < cost.materials){
+  setMessage("Tu n'as pas assez de ressources pour cette construction.");
+  return;
+ }
+
+ money -= cost.money;
+ materials -= cost.materials;
+
+ if(type === "city") d.cities++;
+ if(type === "factory") d.factories++;
+ if(type === "bank") d.banks++;
+
+ setMessage("Construction terminée : "+cost.label+" dans "+d.name+".");
+ updateAll();
+ saveGame();
+}
+
+/* ============================
+   DÉVELOPPEMENT ET UNITÉS
+============================ */
+
+function recruit(){
+ const d = selectedDepartment();
+
+ if(!d || d.owner !== "player"){
+  setMessage("Sélectionne un de tes départements pour recruter.");
+  return;
+ }
+
+ if(money < 300){
+  setMessage("Il te faut 300 € pour recruter.");
+  return;
+ }
+
+ money -= 300;
+ d.troops += 10;
+
+ setMessage("10 unités recrutées dans "+d.name+".");
+ updateAll();
+ saveGame();
+}
+
+function expand(){
+ const d = selectedDepartment();
+
+ if(!d){
+  setMessage("Sélectionne un département neutre sur la carte.");
+  return;
+ }
+
+ if(d.owner === "player"){
+  setMessage("Ce département t'appartient déjà.");
+  return;
+ }
+
+ if(money < 450 || materials < 80){
+  setMessage("Il faut 450 € et 80 matériaux pour développer un territoire.");
+  return;
+ }
+
+ money -= 450;
+ materials -= 80;
+
+ d.owner = "player";
+ d.troops = 5;
+
+ setMessage(d.name+" rejoint ton empire !");
+ updateAll();
+ refreshMap();
+ saveGame();
+}
+
+/* ============================
+   ÉCONOMIE
+============================ */
+
+function economyTick(){
+ if(!initialized) return;
+
+ money += calculateIncome();
+ materials += calculateProduction();
+
+ updateAll();
+ saveGame();
+}
+
+/* ============================
+   CHARGEMENT DE LA CARTE
+============================ */
+
+async function loadGameWorld(){
+ createMap();
+
+ try{
+  const [deptResponse,regionResponse] = await Promise.all([
+   fetch(DEPARTMENTS_URL),
+   fetch(REGIONS_URL)
+  ]);
+
+  if(!deptResponse.ok) throw new Error("Impossible de charger les départements.");
+  if(!regionResponse.ok) throw new Error("Impossible de charger les régions.");
+
+  const [deptData,regionData] = await Promise.all([
+   deptResponse.json(),
+   regionResponse.json()
+  ]);
+
+  if(!deptData.features || !regionData.features){
+   throw new Error("Les fichiers de carte sont incorrects.");
+  }
+
+  drawRegions(regionData);
+  const features = drawDepartments(deptData);
+
+  if(features.length < 90){
+   throw new Error("La carte ne contient pas assez de départements.");
+  }
+
+  const bounds = departmentLayer.getBounds();
+
+  if(!bounds.isValid()){
+   throw new Error("Impossible de calculer les limites de la carte.");
+  }
+
+  map.fitBounds(bounds,{padding:[15,15]});
+
+  initialized = true;
+
+  const loaded = loadGame();
+
+  if(!loaded){
+   startNewGame();
+  }else{
+   updateAll();
+   refreshMap();
+   showDepartment();
+   setMessage("Partie chargée. Bonne partie !");
+  }
+
+  document.getElementById("mapStatus").style.display = "none";
+
+  setTimeout(()=>{
+   map.invalidateSize();
+   updateLabelVisibility();
+  },500);
+
+  setInterval(economyTick,1000);
+  setInterval(saveGame,5000);
+
+ }catch(error){
+  console.error(error);
+
+  document.getElementById("mapStatus").textContent =
+   "Erreur de chargement : "+error.message+
+   " Recharge la page et vérifie ta connexion.";
+
+  setMessage("La carte n'a pas pu être chargée.");
+ }
+}
+
+loadGameWorld();
+
 </script>
 </body>
 </html>
